@@ -15,9 +15,9 @@
 <title>보상콜 SELF STUDY · 사고접수 화법 트레이닝</title>
 <style>
 :root{
-  --navy:#005DAB; --navy-2:#004680;
-  --sidebar-accent:#3568f0;
-  --blue:#3568f0; --blue-deep:#1e3fae; --blue-tint:#eaf0ff;
+  --navy:#06467E; --navy-2:#022F58;
+  --sidebar-accent:#2F5FDE;
+  --blue:#2F5FDE; --blue-deep:#1B3B9E; --blue-tint:#EAF0FF;
   --ink:#101828;
   --ink-soft:#233458;
   --amber:#E8A33D;
@@ -34,10 +34,12 @@
   --danger-text:#7C2B22;
   --surface-soft:#F7F9FC;
   --ink-surface:#101828;
+  --shadow-sm:0 1px 2px rgba(20,33,61,.05);
+  --shadow-md:0 10px 26px -10px rgba(10,30,60,.16);
   --font-display:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   --font-body:'Pretendard','Malgun Gothic','Apple SD Gothic Neo',sans-serif;
   --font-mono:'JetBrains Mono','D2Coding','Consolas',ui-monospace,monospace;
-  --radius:14px;
+  --radius:16px;
 }
 *{box-sizing:border-box;}
 html{-webkit-tap-highlight-color:transparent;background:var(--paper);color-scheme:light;height:100%;}
@@ -75,11 +77,13 @@ button{font-family:inherit;cursor:pointer;}
 .nav-item{
   display:flex;align-items:center;gap:11px;padding:10px 13px;border-radius:11px;
   background:none;border:none;color:#fff;font-size:13px;font-weight:600;text-align:left;white-space:nowrap;
-  transition:background .15s,color .15s;opacity:.85;
+  transition:background .15s,color .15s;opacity:.85;position:relative;
 }
 .nav-item:hover{background:rgba(255,255,255,.1);opacity:1;}
-.nav-item.active{background:var(--paper);color:var(--ink);font-weight:700;opacity:1;}
-.nav-item.active .nav-icon{color:var(--sidebar-accent);}
+.nav-item.active{background:rgba(255,255,255,.12);color:#fff;font-weight:700;opacity:1;}
+.nav-item.active::before{content:'';position:absolute;left:-4px;top:50%;transform:translateY(-50%);
+  width:3px;height:58%;border-radius:3px;background:var(--amber);}
+.nav-item.active .nav-icon{color:var(--amber);}
 .nav-icon{width:17px;height:17px;flex:0 0 17px;}
 .nav-code{font-family:var(--font-mono);font-size:10px;opacity:.8;margin-left:auto;}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
@@ -154,7 +158,8 @@ button{font-family:inherit;cursor:pointer;}
   }
   .sidebar .nav-icon{width:18px;height:18px;flex:none;}
   .sidebar .nav-item.active{background:#fff;color:var(--ink);opacity:1;}
-  .sidebar .nav-item.active .nav-icon{color:var(--blue);}
+  .sidebar .nav-item.active::before{left:50%;top:-2px;transform:translateX(-50%);width:58%;height:3px;}
+  .sidebar .nav-item.active .nav-icon{color:var(--amber-deep);}
   .sidebar .side-progress{display:none;}
   .sidebar .side-diag-btn{display:none;}
   .main{width:100%;}
@@ -295,11 +300,11 @@ button{font-family:inherit;cursor:pointer;}
 /* ---------- script cards (학습) ---------- */
 .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
 .script-card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
   padding:18px 18px 16px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:10px;
   position:relative;
 }
-.script-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,33,61,.06);}
+.script-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-md);}
 .script-card.done::after{
   content:'✓ 학습완료';position:absolute;top:14px;right:14px;font-family:var(--font-mono);
   font-size:10px;color:var(--success);background:var(--success-bg);padding:3px 8px;border-radius:999px;
@@ -336,7 +341,7 @@ button{font-family:inherit;cursor:pointer;}
 
 /* ---------- flow diagram (도형 기반 흐름도) ---------- */
 .flow-diagram{margin-bottom:26px;display:flex;flex-direction:column;}
-.flow-stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;}
+.flow-stage{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:16px 18px;}
 .flow-stage-label{display:flex;align-items:center;gap:9px;font-weight:800;font-size:13.5px;color:var(--blue-deep);margin-bottom:12px;}
 .flow-stage-num{
   display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;
@@ -419,7 +424,7 @@ button{font-family:inherit;cursor:pointer;}
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;
   transition:.15s;display:flex;flex-direction:column;gap:5px;
 }
-.quiz-cat-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,33,61,.06);}
+.quiz-cat-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-md);}
 .quiz-cat-top{display:flex;align-items:center;gap:7px;}
 .quiz-cat-icon{font-size:17px;flex:none;}
 .quiz-cat-label{font-weight:800;font-size:13.5px;flex:1;min-width:0;}
@@ -434,7 +439,7 @@ button{font-family:inherit;cursor:pointer;}
 .quiz-progress-bar{flex:1;height:6px;background:var(--line);border-radius:4px;overflow:hidden;}
 .quiz-progress-fill{height:100%;background:var(--blue);border-radius:4px;transition:width .3s;}
 .quiz-progress-num{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
-.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;}
+.quiz-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:26px;}
 .quiz-q{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:18px;}
 .quiz-opt{
   display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;padding:13px 15px;
@@ -454,7 +459,7 @@ button{font-family:inherit;cursor:pointer;}
 .quiz-next{margin-top:18px;background:var(--ink-surface);color:#fff;border:none;padding:11px 22px;border-radius:9px;font-weight:700;font-size:14px;width:100%;}
 .quiz-next:hover{background:#2b3a5c;}
 .quiz-result{text-align:center;padding:40px 20px;}
-.review-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:14px;}
+.review-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;margin-top:14px;}
 .review-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
   padding:12px 0;border-top:1px solid var(--line);}
 .review-row:first-of-type{border-top:none;}
@@ -464,9 +469,11 @@ button{font-family:inherit;cursor:pointer;}
 .review-row-actions .btn{padding:8px 14px;font-size:12.5px;}
 .quiz-result .score{font-family:var(--font-mono);font-size:46px;font-weight:700;color:var(--blue-deep);}
 .quiz-result p{color:var(--muted);}
-.btn{background:var(--blue);color:#fff;border:none;padding:11px 20px;border-radius:9px;font-weight:700;font-size:14px;}
-.btn:hover{background:var(--blue-deep);}
-.btn.ghost{background:#fff;color:var(--blue-deep);border:1.5px solid var(--blue);}
+.btn{background:var(--blue);color:#fff;border:none;padding:11px 20px;border-radius:9px;font-weight:700;font-size:14px;
+  box-shadow:0 1px 2px rgba(20,33,61,.08);transition:background .15s,box-shadow .15s,transform .1s;}
+.btn:hover{background:var(--blue-deep);box-shadow:0 4px 12px rgba(27,59,158,.22);}
+.btn:active{transform:translateY(1px);}
+.btn.ghost{background:#fff;color:var(--blue-deep);border:1.5px solid var(--blue);box-shadow:none;}
 .btn.ghost:hover{background:var(--blue-tint);border-color:var(--blue-deep);}
 
 /* ---------- roleplay ---------- */
@@ -482,7 +489,7 @@ button{font-family:inherit;cursor:pointer;}
 .scenario-card{
   background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s;
 }
-.scenario-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,33,61,.06);}
+.scenario-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:var(--shadow-md);}
 .scenario-top{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
 .scenario-icon{font-size:18px;flex:none;}
 .scenario-title{font-weight:800;font-size:13.5px;}
@@ -529,6 +536,9 @@ button{font-family:inherit;cursor:pointer;}
 .mic-status .dot{width:7px;height:7px;border-radius:50%;background:var(--danger);animation:pulse 1s infinite;}
 .tts-status{display:flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:11.5px;color:var(--blue-deep);padding:0 2px 8px;}
 .tts-status .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:pulse 1s infinite;}
+.rp-voice-select{flex:0 1 150px;min-width:0;border:1.5px solid var(--line);border-radius:9px;padding:0 10px;font-size:12.5px;
+  font-weight:600;color:var(--ink-soft);background:#fff;height:auto;}
+.rp-voice-select:hover{border-color:var(--blue);}
 .input-mode-hint{font-size:11.5px;color:var(--muted);padding:0 2px 8px;text-align:center;}
 .rp-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:14px;text-align:center;}
 .rp-actions .btn{width:100%;max-width:320px;}
@@ -551,7 +561,7 @@ button{font-family:inherit;cursor:pointer;}
 
 /* ---------- dashboard ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:28px;}
-.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px;}
 .stat-num{font-family:var(--font-mono);font-size:32px;font-weight:700;color:var(--ink);}
 .stat-label{font-size:12.5px;color:var(--muted);margin-top:4px;}
 .section-title{font-size:15px;font-weight:800;margin:26px 0 12px;}
@@ -4057,7 +4067,7 @@ const ACCIDENT_SCREEN_IMG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABAkAA
 const ICON_AGENT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M21 15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-1a2 2 0 0 1 2-2h3v3z"/><path d="M3 15a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-1a2 2 0 0 0-2-2H3v3z"/><path d="M18 17v1a3 3 0 0 1-3 3h-2"/></svg>';
 const ICON_CUSTOMER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>';
 let state = { view:'home', scriptFilter:'all', learnTab:'scripts', learnSearch:'', quizIdx:0, quizScore:0, quizCat:'all', quizSet:[], quizAnswered:false, quizSessionStats:{},
-  rpMessages:[], rpScenario:null, rpBusy:false, rpVariant:'', rpCustomerName:'', rpPlateLetter:'', rpVoiceOn:true};
+  rpMessages:[], rpScenario:null, rpBusy:false, rpVariant:'', rpCustomerName:'', rpPlateLetter:'', rpVoiceOn:true, rpVoiceURI:''};
 
 /* ---------------- nav / view switching ---------------- */
 const VIEWS = {
@@ -4942,6 +4952,7 @@ function renderRoleplayChat(){
     <div class="rp-topbar-row">
       <button class="backlink" style="margin-bottom:0;" onclick="renderRoleplayHome(document.getElementById('content'))">← 시나리오 선택으로</button>
       <button class="btn ghost" id="rpVoiceToggle" style="flex:none;white-space:nowrap;">${state.rpVoiceOn?'🔊 음성 답변 켜짐':'🔇 음성 답변 꺼짐'}</button>
+      <select id="rpVoiceSelect" class="rp-voice-select" title="AI 목소리 선택"><option value="">자동 선택(추천)</option></select>
       <button class="btn ghost" id="rpScreenBtn" style="flex:none;white-space:nowrap;">🖥️ 사고접수 화면 보기</button>
     </div>
     <div class="rp-shell">
@@ -4969,10 +4980,20 @@ function renderRoleplayChat(){
   document.getElementById('rpEnd').addEventListener('click', endRoleplay);
   document.getElementById('rpScreenBtn').addEventListener('click', openAccidentScreenModal);
   document.getElementById('rpVoiceToggle').addEventListener('click', ()=>{ unlockSpeech(); toggleRpVoice(); });
+  const voiceSelect = document.getElementById('rpVoiceSelect');
   if(!('speechSynthesis' in window)){
     const vBtn = document.getElementById('rpVoiceToggle');
     vBtn.disabled = true;
     vBtn.textContent = '🔇 음성 답변 미지원 브라우저';
+    voiceSelect.disabled = true;
+  }else{
+    populateVoiceOptions(voiceSelect);
+    voiceSelect.addEventListener('change', async ()=>{
+      state.rpVoiceURI = voiceSelect.value;
+      await sSet('settings:rp-voice-uri', state.rpVoiceURI);
+      unlockSpeech();
+      previewSelectedVoice();
+    });
   }
   setupMic();
   renderRpLog();
@@ -4989,6 +5010,7 @@ async function toggleRpVoice(){
 /* ---------------- 음성 입력 (Web Speech API) ---------------- */
 let recognizer = null;
 let recognizing = false;
+let micSessionToken = 0;
 function setupMic(){
   const micBtn = document.getElementById('rpMic');
   const micStatus = document.getElementById('micStatus');
@@ -5012,6 +5034,8 @@ function setupMic(){
 
   function startMic(){
     stopRpSpeech();
+    micSessionToken++;
+    const mySession = micSessionToken;
     recognizer = new SR();
     recognizer.lang = 'ko-KR';
     recognizer.continuous = true;
@@ -5019,6 +5043,7 @@ function setupMic(){
     const input = document.getElementById('rpInput');
     const baseText = input.value ? input.value.trim()+' ' : '';
     recognizer.onstart = ()=>{
+      if(mySession !== micSessionToken) return;
       recognizing = true;
       micBtn.classList.add('recording');
       micStatus.style.display = 'flex';
@@ -5026,6 +5051,7 @@ function setupMic(){
       micHint.style.color = '';
     };
     recognizer.onresult = (e)=>{
+      if(mySession !== micSessionToken) return;
       let finalT = '', interimT = '';
       for(let i=0;i<e.results.length;i++){
         const t = e.results[i][0].transcript;
@@ -5036,6 +5062,7 @@ function setupMic(){
       input.scrollTop = input.scrollHeight;
     };
     recognizer.onerror = (e)=>{
+      if(mySession !== micSessionToken) return;
       stopMic();
       const code = e && e.error;
       if(code==='not-allowed' || code==='service-not-allowed'){
@@ -5051,6 +5078,7 @@ function setupMic(){
       }
     };
     recognizer.onend = ()=>{
+      if(mySession !== micSessionToken) return;
       if(recognizing){ recognizing = false; micBtn.classList.remove('recording'); micStatus.style.display='none'; micHint.style.display='block'; }
     };
     try{ recognizer.start(); }catch(e){ stopMic(); showMicError('음성 입력을 시작할 수 없습니다. 타이핑으로 응답해 주세요.'); }
@@ -5079,13 +5107,50 @@ function unlockSpeech(){
 let koVoiceCache = null;
 function pickKoreanVoice(){
   if(!('speechSynthesis' in window)) return null;
-  if(koVoiceCache) return koVoiceCache;
   const voices = window.speechSynthesis.getVoices();
-  koVoiceCache = voices.find(v=>v.lang==='ko-KR') || voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('ko')) || null;
+  if(state.rpVoiceURI){
+    const chosen = voices.find(v=>v.voiceURI===state.rpVoiceURI);
+    if(chosen) return chosen;
+  }
+  if(koVoiceCache) return koVoiceCache;
+  /* 자동 선택: 기기에 설치된 목소리 중 더 자연스러운 온라인/고품질 음성을 우선한다
+     (예: 안드로이드 크롬의 "Google 한국의"는 로컬 합성 음성보다 훨씬 자연스럽다). */
+  koVoiceCache =
+    voices.find(v=>v.lang==='ko-KR' && /google/i.test(v.name)) ||
+    voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('ko') && /google/i.test(v.name)) ||
+    voices.find(v=>v.lang==='ko-KR') ||
+    voices.find(v=>v.lang && v.lang.toLowerCase().startsWith('ko')) ||
+    null;
   return koVoiceCache;
 }
+
+function populateVoiceOptions(selectEl){
+  if(!selectEl || !('speechSynthesis' in window)) return;
+  const all = window.speechSynthesis.getVoices();
+  if(!all.length) return; /* 아직 목록 로딩 전이면 voiceschanged 때 다시 채움 */
+  const ko = all.filter(v=>v.lang && v.lang.toLowerCase().startsWith('ko'));
+  const list = ko.length ? ko : all;
+  const prevValue = state.rpVoiceURI || selectEl.value || '';
+  selectEl.innerHTML = '<option value="">자동 선택(추천)</option>' +
+    list.map(v=>`<option value="${v.voiceURI}">${v.name}</option>`).join('');
+  selectEl.value = list.some(v=>v.voiceURI===prevValue) ? prevValue : '';
+}
+
+function previewSelectedVoice(){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance('안녕하세요, 이렇게 들립니다.');
+  utter.lang = 'ko-KR';
+  const v = pickKoreanVoice();
+  if(v) utter.voice = v;
+  window.speechSynthesis.speak(utter);
+}
+
 if('speechSynthesis' in window){
-  window.speechSynthesis.onvoiceschanged = ()=>{ koVoiceCache = null; };
+  window.speechSynthesis.onvoiceschanged = ()=>{
+    koVoiceCache = null;
+    populateVoiceOptions(document.getElementById('rpVoiceSelect'));
+  };
 }
 
 function stopRpSpeech(){
@@ -5159,6 +5224,7 @@ function retryLastRpTurn(){
 }
 
 function forceStopMic(){
+  micSessionToken++;
   if(recognizing && recognizer){ recognizing = false; try{ recognizer.stop(); }catch(e){} }
   const micBtn = document.getElementById('rpMic');
   const micStatus = document.getElementById('micStatus');
@@ -5330,6 +5396,7 @@ window.addEventListener('resize', ()=>pinStickyBars());
 (async function init(){
   document.querySelector('.nav-item[data-view="home"]').classList.add('active');
   state.rpVoiceOn = await sGet('settings:rp-voice-on', true);
+  state.rpVoiceURI = await sGet('settings:rp-voice-uri', '');
   await updateSideProgress();
   render();
   pinStickyBars();
